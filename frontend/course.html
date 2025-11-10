@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Course - E-Learning</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header><h1>E-Learning Platform</h1><nav id="nav-links"></nav></header>
+  <main>
+    <div id="course-details" class="course-details"></div>
+  </main>
+  <footer>© 2025 E-Learning Platform</footer>
+  <script>
+    const user = JSON.parse(localStorage.getItem('user')||'null');
+    const nav = document.getElementById('nav-links');
+    if(user){ nav.innerHTML = '<a href="index.html">Home</a> <a href="#" id="logoutLink">Logout</a>'; document.getElementById('logoutLink').addEventListener('click',()=>{ localStorage.removeItem('user'); location.href='login.html'; }); }
+    else nav.innerHTML = '<a href="login.html">Login</a>';
+  </script>
+  <script src="assets/js/course.js"></script>
+</body>
+</html>

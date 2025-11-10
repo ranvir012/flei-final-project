@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Learning Platform</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>E-Learning Platform</h1>
+    <nav id="nav-links"></nav>
+  </header>
+
+  <main>
+    <section id="teacher-tools" class="hidden">
+      <h2>Add New Course</h2>
+      <input id="c_title" placeholder="Course Title" />
+      <input id="c_desc" placeholder="Short Description" />
+      <input type="file" id="c_file" accept="video/mp4" />
+      <textarea id="c_content" placeholder="(Optional) Add details"></textarea>
+      <button id="addCourseBtn">Add Course</button>
+      <p id="courseMsg"></p>
+    </section>
+
+    <section>
+      <h2>Available Courses</h2>
+      <div id="course-list" class="course-container"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 E-Learning Platform | Built by Ranvir Thakur</p>
+  </footer>
+
+  <script>
+    try {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (!user) {
+        const path = window.location.pathname;
+        if (!path.endsWith('login.html') && !path.endsWith('signup.html')) {
+          window.location.href = 'login.html';
+        }
+      } else {
+        const nav = document.getElementById('nav-links');
+        nav.innerHTML = '<a href="index.html">Home</a> <a href="#" id="logoutLink">Logout</a>';
+        document.getElementById('logoutLink').addEventListener('click', () => { localStorage.removeItem('user'); window.location.href='login.html'; });
+      }
+    } catch(e){}
+  </script>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
